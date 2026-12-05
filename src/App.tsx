@@ -27,6 +27,7 @@ export default function App() {
         return {
           ...DEFAULT_CHURCH_CONFIG,
           ...parsed,
+          sermonImageUrl: parsed.sermonImageUrl || DEFAULT_CHURCH_CONFIG.sermonImageUrl,
           formUrl: parsed.formUrl || DEFAULT_CHURCH_CONFIG.formUrl,
           formLabel:
             !parsed.formLabel || parsed.formLabel === '온라인 신청 · 등록'

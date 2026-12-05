@@ -18,6 +18,7 @@ const FILTER_TABS: { key: FilterOption; label: string }[] = [
 
 export function WorshipAndNewsSection({ config, onSelectNotice }: WorshipAndNewsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
+  const [sermonImgError, setSermonImgError] = useState(false);
 
   const filteredServices =
     activeFilter === 'all'
@@ -96,31 +97,49 @@ export function WorshipAndNewsSection({ config, onSelectNotice }: WorshipAndNews
           </div>
 
           <div id="sermon" className="lg:col-span-5 space-y-8">
-            <div className="p-6 lg:p-7 bg-white rounded-lg border border-hairline">
-              <p className="text-xs font-medium text-bronze">말씀 영상 안내</p>
-              <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
-                {config.latestSermonTitle}
-              </h3>
-              <p className="mt-1.5 text-xs text-ink-muted">
-                <span>{config.latestSermonDate}</span>
-                <span aria-hidden="true" className="mx-2">·</span>
-                <span>{config.latestSermonScripture}</span>
-                <span aria-hidden="true" className="mx-2">·</span>
-                <span>{config.pastorName.replace(/\s*(담임)?목사$/, '')} 목사</span>
-              </p>
+            <div className="bg-white rounded-lg border border-hairline overflow-hidden">
+              <div className="relative aspect-video w-full bg-stone-warm border-b border-hairline overflow-hidden">
+                {!sermonImgError && config.sermonImageUrl ? (
+                  <img
+                    src={config.sermonImageUrl}
+                    alt="빛이 비추는 언덕 위의 십자가"
+                    referrerPolicy="no-referrer"
+                    onError={() => setSermonImgError(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-stone-warm text-xs text-ink-muted">
+                    {config.churchName} 말씀 영상
+                  </div>
+                )}
+              </div>
 
-              <div className="mt-6 pt-5 border-t border-hairline flex items-center justify-between gap-4">
-                <span className="text-xs text-ink-muted">공식 유튜브 예배 채널</span>
-                <a
-                  href={config.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-sacred hover:bg-sacred-hover rounded-md transition-colors duration-150 whitespace-nowrap shrink-0"
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  유튜브 말씀 보기
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+              <div className="p-6 lg:p-7">
+                <p className="text-xs font-medium text-bronze">말씀 영상 안내</p>
+                <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
+                  {config.latestSermonTitle}
+                </h3>
+                <p className="mt-1.5 text-xs text-ink-muted">
+                  <span>{config.latestSermonDate}</span>
+                  <span aria-hidden="true" className="mx-2">·</span>
+                  <span>{config.latestSermonScripture}</span>
+                  <span aria-hidden="true" className="mx-2">·</span>
+                  <span>{config.pastorName.replace(/\s*(담임)?목사$/, '')} 목사</span>
+                </p>
+
+                <div className="mt-6 pt-5 border-t border-hairline flex items-center justify-between gap-4">
+                  <span className="text-xs text-ink-muted">공식 유튜브 예배 채널</span>
+                  <a
+                    href={config.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-sacred hover:bg-sacred-hover rounded-md transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    유튜브 말씀 보기
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
 

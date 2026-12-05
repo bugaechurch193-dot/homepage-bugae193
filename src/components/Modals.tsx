@@ -356,7 +356,10 @@ export function QuickEditModal({ open, config, onSave, onReset, onClose }: Quick
 
   if (!open) return null;
 
-  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>, target: 'heroImageUrl' | 'pastorImageUrl') => {
+  const handleImageUpload = (
+    e: ChangeEvent<HTMLInputElement>,
+    target: 'heroImageUrl' | 'pastorImageUrl' | 'sermonImageUrl'
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
@@ -592,6 +595,16 @@ export function QuickEditModal({ open, config, onSave, onReset, onClose }: Quick
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleImageUpload(e, 'pastorImageUrl')}
+                  className="hidden"
+                />
+              </label>
+              <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-ink bg-alabaster border border-hairline hover:bg-stone-warm rounded-md cursor-pointer">
+                <Upload className="w-3.5 h-3.5" />
+                말씀 영상 대표 사진 올리기
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e, 'sermonImageUrl')}
                   className="hidden"
                 />
               </label>

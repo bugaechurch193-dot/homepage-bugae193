@@ -41,6 +41,7 @@ export interface ChurchConfig {
   transitBus: string;
   heroImageUrl: string;
   pastorImageUrl: string;
+  sermonImageUrl: string;
   formUrl: string;
   formLabel: string;
   services: WorshipService[];
@@ -49,6 +50,7 @@ export interface ChurchConfig {
 
 export const DEFAULT_HERO_IMAGE = '/src/assets/images/church_sanctuary_hero_1796449950685.jpg';
 export const DEFAULT_LECTERN_IMAGE = '/src/assets/images/church_word_lectern_1796449951634.jpg';
+export const DEFAULT_SERMON_IMAGE = '/assets/aistudio/____81592d92.jpg';
 
 export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
   churchName: '부개제일교회',
@@ -77,6 +79,7 @@ export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
   transitBus: '수변로 · 부개주공 방면 시내버스 하차 후 도보 이동',
   heroImageUrl: DEFAULT_HERO_IMAGE,
   pastorImageUrl: DEFAULT_LECTERN_IMAGE,
+  sermonImageUrl: DEFAULT_SERMON_IMAGE,
   formUrl: 'https://forms.gle/TXrteJwh9dbbwABg6',
   formLabel: '신앙상담 신청',
   services: [
