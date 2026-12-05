@@ -1,0 +1,6 @@
+{
+  "name": "부개제일교회",
+  "description": "인천광역시 부평구 수변로 193에 위치한 기독교대한성결교회 부개제일교회 홈페이지입니다. 예배 시간, 담임목사 인사, 말씀 영상, 오시는 길을 간결하게 안내합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
