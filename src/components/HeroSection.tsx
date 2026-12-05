@@ -98,9 +98,9 @@ export function HeroSection({ config, onOpenGuide }: HeroSectionProps) {
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-ink-muted">담임목사</p>
+            <p className="text-xs font-medium text-ink-muted">{config.pastorRole}</p>
             <p className="mt-1 text-sm font-semibold text-ink">
-              {config.pastorName} {config.pastorRole}
+              {config.pastorName.replace(/\s*(담임)?목사$/, '')} 목사
             </p>
           </div>
           <div>

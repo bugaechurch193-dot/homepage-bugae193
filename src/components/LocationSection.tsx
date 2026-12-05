@@ -4,10 +4,9 @@ import type { ChurchConfig } from '../data/churchData';
 
 interface LocationSectionProps {
   config: ChurchConfig;
-  onOpenNewcomer: () => void;
 }
 
-export function LocationSection({ config, onOpenNewcomer }: LocationSectionProps) {
+export function LocationSection({ config }: LocationSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyAddress = async () => {
@@ -194,19 +193,6 @@ export function LocationSection({ config, onOpenNewcomer }: LocationSectionProps
                   </dd>
                 </div>
               </dl>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs text-ink-muted">
-                처음 방문하시거나 기도 제목이 있으신가요?
-              </p>
-              <button
-                type="button"
-                onClick={onOpenNewcomer}
-                className="px-5 py-2.5 text-sm font-medium text-white bg-sacred hover:bg-sacred-hover rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                방문 · 기도 신청하기
-              </button>
             </div>
           </div>
         </div>

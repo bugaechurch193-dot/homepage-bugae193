@@ -41,6 +41,8 @@ export interface ChurchConfig {
   transitBus: string;
   heroImageUrl: string;
   pastorImageUrl: string;
+  formUrl: string;
+  formLabel: string;
   services: WorshipService[];
   notices: ChurchNotice[];
 }
@@ -75,6 +77,8 @@ export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
   transitBus: '수변로 · 부개주공 방면 시내버스 하차 후 도보 이동',
   heroImageUrl: DEFAULT_HERO_IMAGE,
   pastorImageUrl: DEFAULT_LECTERN_IMAGE,
+  formUrl: 'https://forms.gle/TXrteJwh9dbbwABg6',
+  formLabel: '신앙상담 신청',
   services: [
     {
       id: 'sun-1',

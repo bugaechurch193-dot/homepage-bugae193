@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 interface NavbarProps {
   churchName: string;
-  onOpenNewcomer: () => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +12,7 @@ const NAV_LINKS = [
   { label: '오시는 길', href: '#location' },
 ];
 
-export function Navbar({ churchName, onOpenNewcomer }: NavbarProps) {
+export function Navbar({ churchName }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -38,21 +37,13 @@ export function Navbar({ churchName, onOpenNewcomer }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenNewcomer}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-white bg-sacred hover:bg-sacred-hover rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            새가족 안내
-          </button>
-
+        <div className="md:hidden flex items-center shrink-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-ink hover:bg-stone-warm rounded-md transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 text-ink hover:bg-stone-warm rounded-md transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -72,16 +63,6 @@ export function Navbar({ churchName, onOpenNewcomer }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenNewcomer();
-              }}
-              className="mt-3 w-full py-3 px-4 text-sm font-medium text-white bg-sacred hover:bg-sacred-hover rounded-md transition-colors cursor-pointer"
-            >
-              새가족 안내
-            </button>
           </nav>
         </div>
       )}

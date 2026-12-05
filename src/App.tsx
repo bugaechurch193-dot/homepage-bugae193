@@ -1,10 +1,10 @@
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AboutPastorSection } from './components/AboutPastorSection';
 import { HeroSection } from './components/HeroSection';
 import { LocationSection } from './components/LocationSection';
 import {
   BlueprintGuideModal,
-  NewcomerModal,
   NoticeDetailModal,
   QuickEditModal,
 } from './components/Modals';
@@ -23,7 +23,16 @@ export default function App() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...DEFAULT_CHURCH_CONFIG, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved);
+        return {
+          ...DEFAULT_CHURCH_CONFIG,
+          ...parsed,
+          formUrl: parsed.formUrl || DEFAULT_CHURCH_CONFIG.formUrl,
+          formLabel:
+            !parsed.formLabel || parsed.formLabel === '온라인 신청 · 등록'
+              ? DEFAULT_CHURCH_CONFIG.formLabel
+              : parsed.formLabel,
+        };
       }
     } catch {
       // Ignore storage errors and use default configuration
@@ -31,7 +40,6 @@ export default function App() {
     return DEFAULT_CHURCH_CONFIG;
   });
 
-  const [newcomerOpen, setNewcomerOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
   const [selectedNotice, setSelectedNotice] = useState<ChurchNotice | null>(null);
@@ -60,10 +68,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-alabaster text-ink">
-      <Navbar
-        churchName={config.churchName}
-        onOpenNewcomer={() => setNewcomerOpen(true)}
-      />
+      <Navbar churchName={config.churchName} />
 
       <main className="flex-1">
         <HeroSection
@@ -75,14 +80,11 @@ export default function App() {
           config={config}
           onSelectNotice={(notice) => setSelectedNotice(notice)}
         />
-        <LocationSection
-          config={config}
-          onOpenNewcomer={() => setNewcomerOpen(true)}
-        />
+        <LocationSection config={config} />
       </main>
 
       <footer className="bg-alabaster border-t border-hairline">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 text-xs text-ink-muted">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 pt-10 pb-24 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 text-xs text-ink-muted">
           <div className="space-y-1.5">
             <p className="font-serif text-sm font-semibold text-ink">
               {config.denomination} {config.churchName}
@@ -90,7 +92,7 @@ export default function App() {
             <p className="tabular-nums">
               <span>{config.addressRoad}</span>
               <span aria-hidden="true" className="mx-2">·</span>
-              <span>담임목사 {config.pastorName}</span>
+              <span>담임목사 {config.pastorName.replace(/\s*(담임)?목사$/, '')}</span>
               <span aria-hidden="true" className="mx-2">·</span>
               <span>Tel. {config.phone}</span>
             </p>
@@ -116,13 +118,6 @@ export default function App() {
         </div>
       </footer>
 
-      <NewcomerModal
-        open={newcomerOpen}
-        churchName={config.churchName}
-        churchEmail={config.email}
-        onClose={() => setNewcomerOpen(false)}
-      />
-
       <NoticeDetailModal
         notice={selectedNotice}
         onClose={() => setSelectedNotice(null)}
@@ -142,6 +137,22 @@ export default function App() {
         onReset={handleResetConfig}
         onClose={() => setEditorOpen(false)}
       />
+
+      {config.formUrl && (
+        <a
+          href={config.formUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${config.formLabel} (새 창에서 열림)`}
+          className="fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-30 inline-flex items-center gap-3 px-4 py-3 sm:px-6 sm:py-4 rounded-lg bg-sacred hover:bg-sacred-hover text-white border border-white/20 shadow-lg shadow-ink/20 transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+        >
+          <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-white/90 shrink-0" />
+          <span className="text-sm sm:text-[15px] font-semibold tracking-tight">
+            {config.formLabel}
+          </span>
+          <ArrowUpRight className="w-4 h-4 text-white/80 shrink-0" />
+        </a>
+      )}
     </div>
   );
 }

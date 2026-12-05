@@ -507,6 +507,33 @@ export function QuickEditModal({ open, config, onSave, onReset, onClose }: Quick
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="edit-form-label" className="block text-xs font-medium text-ink mb-1">
+                우측 하단 탭 이름
+              </label>
+              <input
+                id="edit-form-label"
+                type="text"
+                value={draft.formLabel}
+                onChange={(e) => setDraft({ ...draft, formLabel: e.target.value })}
+                className="w-full px-3 py-2 text-sm bg-alabaster border border-hairline rounded-md text-ink"
+              />
+            </div>
+            <div>
+              <label htmlFor="edit-form-url" className="block text-xs font-medium text-ink mb-1">
+                우측 하단 신청 폼 링크
+              </label>
+              <input
+                id="edit-form-url"
+                type="url"
+                value={draft.formUrl}
+                onChange={(e) => setDraft({ ...draft, formUrl: e.target.value })}
+                className="w-full px-3 py-2 text-sm bg-alabaster border border-hairline rounded-md text-ink"
+              />
+            </div>
+          </div>
+
           <div className="pt-2 border-t border-hairline">
             <span className="block text-xs font-medium text-ink mb-2">예배 시간 수정</span>
             <div className="space-y-2">

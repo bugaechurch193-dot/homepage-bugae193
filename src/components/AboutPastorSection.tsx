@@ -50,7 +50,7 @@ export function AboutPastorSection({ config }: AboutPastorSectionProps) {
                 )}
               </div>
               <figcaption className="mt-2.5 text-xs font-serif italic text-ink-muted">
-                {config.denomination} {config.churchName} · 담임목사 {config.pastorName}
+                {config.denomination} {config.churchName}
               </figcaption>
             </figure>
 
@@ -65,7 +65,7 @@ export function AboutPastorSection({ config }: AboutPastorSectionProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium text-bronze">교회 소개 및 담임목사 인사</p>
+            <p className="text-xs font-medium text-bronze">교회 소개 및 인사말</p>
             <h2 className="mt-2 font-serif text-2xl lg:text-[32px] font-semibold leading-snug text-ink text-balance">
               평안한 안식과 소망이 있는 {config.churchName}에 오신 것을 환영합니다
             </h2>
@@ -77,7 +77,7 @@ export function AboutPastorSection({ config }: AboutPastorSectionProps) {
             </div>
 
             <p className="mt-5 font-serif text-sm font-semibold text-ink">
-              {config.churchName} {config.pastorRole} {config.pastorName}
+              {config.churchName} {config.pastorRole} {config.pastorName.replace(/\s*(담임)?목사$/, '')}
             </p>
 
             <div className="mt-10 pt-8 border-t border-hairline grid grid-cols-1 md:grid-cols-3 gap-6">

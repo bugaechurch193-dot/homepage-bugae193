@@ -106,7 +106,7 @@ export function WorshipAndNewsSection({ config, onSelectNotice }: WorshipAndNews
                 <span aria-hidden="true" className="mx-2">·</span>
                 <span>{config.latestSermonScripture}</span>
                 <span aria-hidden="true" className="mx-2">·</span>
-                <span>{config.pastorName} {config.pastorRole}</span>
+                <span>{config.pastorName.replace(/\s*(담임)?목사$/, '')} 목사</span>
               </p>
 
               <div className="mt-6 pt-5 border-t border-hairline flex items-center justify-between gap-4">
