@@ -80,7 +80,7 @@ export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
       id: 'sun-1',
       name: '주일 1부 예배',
       day: '주일',
-      time: '09:00',
+      time: '09:30',
       place: '본당',
       category: 'sunday',
     },

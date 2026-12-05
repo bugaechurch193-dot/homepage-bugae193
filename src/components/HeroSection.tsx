@@ -94,7 +94,7 @@ export function HeroSection({ config, onOpenGuide }: HeroSectionProps) {
           <div>
             <p className="text-xs font-medium text-ink-muted">주일예배</p>
             <p className="mt-1 text-sm font-semibold text-ink tabular-nums">
-              {sundayTimes || '09:00 / 11:00'}
+              {sundayTimes || '09:30 / 11:00'}
             </p>
           </div>
           <div>

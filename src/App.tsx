@@ -16,7 +16,7 @@ import {
   type ChurchNotice,
 } from './data/churchData';
 
-const STORAGE_KEY = 'bugae_church_config_v1';
+const STORAGE_KEY = 'bugae_church_config_v2';
 
 export default function App() {
   const [config, setConfig] = useState<ChurchConfig>(() => {
