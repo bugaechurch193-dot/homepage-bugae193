@@ -27,12 +27,24 @@ export default function App() {
         return {
           ...DEFAULT_CHURCH_CONFIG,
           ...parsed,
+          heroImageUrl:
+            !parsed.heroImageUrl ||
+            parsed.heroImageUrl === '/src/assets/images/church_sanctuary_hero_1796449950685.jpg' ||
+            parsed.heroImageUrl === '/assets/aistudio/KakaoTalk_20261205_221704905_586cc440.jpg'
+              ? DEFAULT_CHURCH_CONFIG.heroImageUrl
+              : parsed.heroImageUrl,
+          pastorImageUrl:
+            !parsed.pastorImageUrl ||
+            parsed.pastorImageUrl === '/src/assets/images/church_word_lectern_1796449951634.jpg'
+              ? DEFAULT_CHURCH_CONFIG.pastorImageUrl
+              : parsed.pastorImageUrl,
           sermonImageUrl: parsed.sermonImageUrl || DEFAULT_CHURCH_CONFIG.sermonImageUrl,
           formUrl: parsed.formUrl || DEFAULT_CHURCH_CONFIG.formUrl,
           formLabel:
             !parsed.formLabel || parsed.formLabel === '온라인 신청 · 등록'
               ? DEFAULT_CHURCH_CONFIG.formLabel
               : parsed.formLabel,
+          daumCafeUrl: parsed.daumCafeUrl || DEFAULT_CHURCH_CONFIG.daumCafeUrl,
         };
       }
     } catch {

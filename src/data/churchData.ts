@@ -44,12 +44,13 @@ export interface ChurchConfig {
   sermonImageUrl: string;
   formUrl: string;
   formLabel: string;
+  daumCafeUrl: string;
   services: WorshipService[];
   notices: ChurchNotice[];
 }
 
-export const DEFAULT_HERO_IMAGE = '/src/assets/images/church_sanctuary_hero_1796449950685.jpg';
-export const DEFAULT_LECTERN_IMAGE = '/src/assets/images/church_word_lectern_1796449951634.jpg';
+export const DEFAULT_HERO_IMAGE = '/assets/aistudio/bugae_church_exterior_straight.jpg';
+export const DEFAULT_LECTERN_IMAGE = '/assets/aistudio/2_90ed2bbf.jpg';
 export const DEFAULT_SERMON_IMAGE = '/assets/aistudio/____81592d92.jpg';
 
 export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
@@ -82,6 +83,7 @@ export const DEFAULT_CHURCH_CONFIG: ChurchConfig = {
   sermonImageUrl: DEFAULT_SERMON_IMAGE,
   formUrl: 'https://forms.gle/TXrteJwh9dbbwABg6',
   formLabel: '신앙상담 신청',
+  daumCafeUrl: 'https://cafe.daum.net/BugaeJeilChurch',
   services: [
     {
       id: 'sun-1',

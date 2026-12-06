@@ -33,14 +33,14 @@ export function AboutPastorSection({ config }: AboutPastorSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5">
             <figure>
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-hairline bg-stone-warm">
+              <div className="aspect-[3/4] w-full overflow-hidden rounded-lg border border-hairline bg-stone-warm">
                 {!imgError && config.pastorImageUrl ? (
                   <img
                     src={config.pastorImageUrl}
-                    alt="강단에 놓인 성경 말씀"
+                    alt={`${config.churchName} 강단 십자가와 성찬`}
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-stone-warm text-ink-muted">

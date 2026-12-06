@@ -144,9 +144,18 @@ export function WorshipAndNewsSection({ config, onSelectNotice }: WorshipAndNews
             </div>
 
             <div>
-              <div className="flex items-baseline justify-between pb-3 border-b border-hairline">
+              <div className="flex items-center justify-between gap-4 pb-3 border-b border-hairline">
                 <h3 className="font-serif text-lg font-semibold text-ink">교회 소식</h3>
-                <span className="text-xs text-ink-muted">항목을 누르면 상세 내용을 봅니다</span>
+                <a
+                  href={config.daumCafeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="부개제일교회 다음카페 바로가기 (새 창에서 열림)"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-md shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  다음카페
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </div>
 
               <div className="divide-y divide-hairline">

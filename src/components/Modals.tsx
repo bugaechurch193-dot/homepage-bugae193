@@ -537,6 +537,19 @@ export function QuickEditModal({ open, config, onSave, onReset, onClose }: Quick
             </div>
           </div>
 
+          <div>
+            <label htmlFor="edit-daum-cafe" className="block text-xs font-medium text-ink mb-1">
+              교회 소식 다음카페 링크
+            </label>
+            <input
+              id="edit-daum-cafe"
+              type="url"
+              value={draft.daumCafeUrl}
+              onChange={(e) => setDraft({ ...draft, daumCafeUrl: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-alabaster border border-hairline rounded-md text-ink"
+            />
+          </div>
+
           <div className="pt-2 border-t border-hairline">
             <span className="block text-xs font-medium text-ink mb-2">예배 시간 수정</span>
             <div className="space-y-2">

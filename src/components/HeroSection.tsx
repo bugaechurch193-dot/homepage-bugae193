@@ -18,8 +18,8 @@ export function HeroSection({ config, onOpenGuide }: HeroSectionProps) {
   return (
     <section id="top" className="border-b border-hairline bg-alabaster">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 pt-10 pb-12 lg:pt-14 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between py-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 flex flex-col justify-center py-2">
             <div>
               <p className="text-xs font-medium tracking-wide text-bronze">
                 <span>{config.denomination}</span>
@@ -62,15 +62,15 @@ export function HeroSection({ config, onOpenGuide }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] lg:min-h-[410px] overflow-hidden rounded-lg border border-hairline bg-stone-warm">
+          <div className="lg:col-span-5">
+            <div className="relative w-full max-w-[440px] mx-auto lg:max-w-none aspect-[4/5] max-h-[520px] overflow-hidden rounded-lg border border-hairline bg-stone-warm">
               {!imgError && config.heroImageUrl ? (
                 <img
                   src={config.heroImageUrl}
-                  alt={`${config.churchName} 본당 예배실 전경`}
+                  alt={`${config.churchName} 전경`}
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-stone-warm text-ink-muted">
@@ -81,10 +81,10 @@ export function HeroSection({ config, onOpenGuide }: HeroSectionProps) {
               )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 via-black/10 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 via-black/15 to-transparent"
               />
               <p className="absolute bottom-3.5 left-4 text-xs font-medium text-white/95">
-                {config.churchName} 예배실
+                {config.churchName} 전경
               </p>
             </div>
           </div>
